@@ -7,13 +7,26 @@ controls are used instead.
 
 ## Run the packaged game
 
-1. Extract `dist/Fourfold-Debian-Linux.zip`.
-2. In a terminal, open the extracted folder and run:
+To download, extract, and launch the game from Konsole:
 
-   ```sh
-   chmod +x Fourfold-Linux.x86_64
-   ./Fourfold-Linux.x86_64 --main-pack Fourfold.pck
-   ```
+```sh
+mkdir -p ~/Games/Fourfold
+cd ~/Games/Fourfold
+curl -fL -o Fourfold-Debian-Linux.zip "https://github.com/8ball8b/fourfold-linux/raw/refs/heads/main/dist/Fourfold-Debian-Linux.zip"
+mkdir -p Fourfold-Debian-Linux
+unzip -o Fourfold-Debian-Linux.zip -d Fourfold-Debian-Linux
+cd Fourfold-Debian-Linux
+chmod +x Fourfold-Linux.x86_64
+./Fourfold-Linux.x86_64 --main-pack Fourfold.pck
+```
+
+If you downloaded the archive manually, extract it, open Konsole in the
+extracted folder, and run:
+
+```sh
+chmod +x Fourfold-Linux.x86_64
+./Fourfold-Linux.x86_64 --main-pack Fourfold.pck
+```
 
 The package contains the Godot 4.4.1 Linux runtime and the game data pack.
 It does not require the Android SDK or Android file-picker plugin. The bundled
