@@ -38,6 +38,23 @@ the menu's sliders, buttons, and file dialogs. A mouse/pointer can be used as a
 desktop fallback; keyboard input is intentionally consumed throughout the
 game.
 
+## Create and edit charts
+
+Choose **LEVEL MAKER / EDIT CHART** after selecting a song. Use the timeline
+seek bar and preview controls, select Tap, Hold, or Erase, then tap a lane and
+time to place or remove notes. Placements snap to half-beats at the selected
+BPM. Hold length is adjustable. Undo chart edits, test-play the chart, and
+save it as JSON using the Linux file dialog. Import the JSON chart later from
+the main menu.
+
+## Seeded random charts
+
+The chart generator randomizes lane patterns, occasional offbeat notes, and
+hold-note placements. Seed `0` creates a fresh pattern each time you press
+Play; entering a positive seed replays that exact pattern. The seed is shown
+during play and on the results screen. The generator follows the chosen BPM
+but does not analyze the audio.
+
 ## Debian runtime
 
 Use a Debian 12+ x86_64 desktop with a working OpenGL driver and X11 or
@@ -64,3 +81,9 @@ instead of `libasound2`.
    with `./Fourfold-Linux.x86_64 --main-pack Fourfold.pck`.
 
 The project intentionally has no Android preset or native Android plugin.
+
+Run the chart-generation test with:
+
+```sh
+godot --headless --path . --script res://tests/test_chart_generation.gd
+```
