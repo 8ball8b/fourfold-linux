@@ -48,10 +48,6 @@ func _build_ui() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 
-	var subtitle := _make_label("SYNC. FLOW. REPEAT.", 16, Palette.TEXT_MUTED)
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(subtitle)
-
 	var song_card := _make_card(Palette.SURFACE_RAISED, Palette.BORDER)
 	column.add_child(song_card)
 	var song_row := HBoxContainer.new()

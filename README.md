@@ -5,6 +5,21 @@ project. It targets Debian 12 (Bookworm) or newer on x86_64, and is designed
 for portrait touchscreens. Keyboard input is disabled; touch and pointer
 controls are used instead.
 
+## Install on Ubuntu or Debian
+
+The amd64 package installs Fourfold under `/opt/fourfold` and adds a
+**Fourfold** entry to the desktop applications menu. Download
+`fourfold_1.1.2_amd64.deb`, then install it with:
+
+```sh
+cd ~/Downloads
+sudo apt install ./fourfold_1.1.2_amd64.deb
+```
+
+Launch Fourfold from the applications menu or run `fourfold`. Remove it with
+`sudo apt remove fourfold`. To rebuild the package from source, install Godot
+4.4.1, `unzip`, and `dpkg-deb`, then run `sh packaging/build-deb.sh`.
+
 ## Run the packaged game
 
 To download, extract, and launch the game from Konsole:
@@ -37,21 +52,6 @@ The game accepts multitouch lane presses directly. Touchscreen taps also drive
 the menu's sliders, buttons, and file dialogs. A mouse/pointer can be used as a
 desktop fallback; keyboard input is intentionally consumed throughout the
 game.
-
-## Install on Ubuntu or Debian
-
-The amd64 package installs Fourfold under `/opt/fourfold` and adds a
-**Fourfold** entry to the desktop applications menu. Download
-`fourfold_1.1.2_amd64.deb`, then install it with:
-
-```sh
-cd ~/Downloads
-sudo apt install ./fourfold_1.1.2_amd64.deb
-```
-
-Launch Fourfold from the applications menu or run `fourfold`. Remove it with
-`sudo apt remove fourfold`. To rebuild the package from source, install Godot
-4.4.1, `unzip`, and `dpkg-deb`, then run `sh packaging/build-deb.sh`.
 
 ## Visual theme
 
