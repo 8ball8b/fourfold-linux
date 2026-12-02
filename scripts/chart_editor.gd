@@ -1,6 +1,8 @@
 extends Control
 
+const Palette = preload("res://scripts/palette.gd")
 const TIMELINE_SCRIPT := preload("res://scripts/chart_timeline.gd")
+const MENU_BACKGROUND = preload("res://assets/menu_background.svg")
 
 var edited_chart: Array[Dictionary] = []
 var undo_stack: Array = []
@@ -35,6 +37,14 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
+	var backdrop := TextureRect.new()
+	backdrop.texture = MENU_BACKGROUND
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "top", "right", "bottom"]:
@@ -56,7 +66,7 @@ func _build_ui() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_font_size_override("font_size", 25)
-	title.add_theme_color_override("font_color", Color(0.38, 0.9, 1.0))
+	title.add_theme_color_override("font_color", Palette.LAVENDER)
 	header.add_child(title)
 
 	var song_label := Label.new()

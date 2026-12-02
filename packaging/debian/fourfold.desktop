@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Fourfold
+Comment=Four-key vertical scrolling rhythm game
+Exec=fourfold
+Icon=fourfold
+Terminal=false
+Categories=Game;ArcadeGame;
+StartupNotify=true

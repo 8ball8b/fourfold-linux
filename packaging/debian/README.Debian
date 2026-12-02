@@ -1,0 +1,8 @@
+Fourfold is installed under /opt/fourfold and appears in the desktop
+applications menu as Fourfold.
+
+Launch it from the applications menu or run `fourfold` in a terminal.
+To remove it, run `sudo apt remove fourfold`.
+
+The package is for x86_64/amd64 Ubuntu and Debian systems. The Godot runtime
+and game data are bundled; imported songs and charts remain user-managed.

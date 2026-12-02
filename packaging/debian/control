@@ -1,0 +1,12 @@
+Package: fourfold
+Version: 1.1.2-1
+Section: games
+Priority: optional
+Architecture: amd64
+Installed-Size: 126000
+Maintainer: Fourfold Project <maintainers@fourfold.invalid>
+Homepage: https://github.com/8ball8b/fourfold-linux
+Depends: libc6, libasound2 | libasound2t64, libgl1, libpulse0, libx11-6, libxcursor1, libxi6, libxinerama1, libxrandr2
+Description: Four-key vertical scrolling rhythm game
+ Fourfold is a lightweight portrait rhythm game with four touch lanes,
+ imported songs, custom beatmaps, and a built-in demo chart.
