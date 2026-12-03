@@ -5,48 +5,29 @@ project. It targets Debian 12 (Bookworm) or newer on x86_64, and is designed
 for portrait touchscreens. Keyboard input is disabled; touch and pointer
 controls are used instead.
 
-## Install on Ubuntu or Debian
+## Install and run the latest release
 
 The amd64 package installs Fourfold under `/opt/fourfold` and adds a
-**Fourfold** entry to the desktop applications menu. Download
-`fourfold_1.1.2_amd64.deb`, then install it with:
+**Fourfold** entry to the desktop applications menu. These commands download
+the Debian package from the latest GitHub release and install or upgrade it:
 
 ```sh
+mkdir -p ~/Downloads
 cd ~/Downloads
+curl -fL -o fourfold_1.1.2_amd64.deb "https://github.com/8ball8b/fourfold-linux/releases/latest/download/fourfold_1.1.2_amd64.deb"
 sudo apt install ./fourfold_1.1.2_amd64.deb
+fourfold
 ```
 
-Launch Fourfold from the applications menu or run `fourfold`. Remove it with
-`sudo apt remove fourfold`. To rebuild the package from source, install Godot
-4.4.1, `unzip`, and `dpkg-deb`, then run `sh packaging/build-deb.sh`.
+The `fourfold` command launches the installed version, replacing the older
+standalone ZIP instructions that could keep running an outdated copy. To remove
+the package, run `sudo apt remove fourfold`. To rebuild it from source, install
+Godot 4.4.1, `unzip`, and `dpkg-deb`, then run `sh packaging/build-deb.sh`.
 
-## Run the packaged game
-
-To download, extract, and launch the game from Konsole:
-
-```sh
-mkdir -p ~/Games/Fourfold
-cd ~/Games/Fourfold
-curl -fL -o Fourfold-Debian-Linux.zip "https://github.com/8ball8b/fourfold-linux/raw/refs/heads/main/dist/Fourfold-Debian-Linux.zip"
-mkdir -p Fourfold-Debian-Linux
-unzip -o Fourfold-Debian-Linux.zip -d Fourfold-Debian-Linux
-cd Fourfold-Debian-Linux
-chmod +x Fourfold-Linux.x86_64
-./Fourfold-Linux.x86_64 --main-pack Fourfold.pck
-```
-
-If you downloaded the archive manually, extract it, open Konsole in the
-extracted folder, and run:
-
-```sh
-chmod +x Fourfold-Linux.x86_64
-./Fourfold-Linux.x86_64 --main-pack Fourfold.pck
-```
-
-The package contains the Godot 4.4.1 Linux runtime and the game data pack.
-It does not require the Android SDK or Android file-picker plugin. The bundled
-demo song and chart work offline. Linux uses Godot's built-in file dialog for
-custom audio and JSON charts.
+The package includes the Godot 4.4.1 Linux runtime and game data. It does not
+require the Android SDK or Android file-picker plugin. The bundled demo song
+and chart work offline. Linux uses Godot's built-in file dialog for custom
+audio and JSON charts.
 
 The game accepts multitouch lane presses directly. Touchscreen taps also drive
 the menu's sliders, buttons, and file dialogs. A mouse/pointer can be used as a
